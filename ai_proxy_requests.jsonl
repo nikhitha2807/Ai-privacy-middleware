@@ -1,0 +1,1 @@
+{"timestamp": "2026-02-12T09:22:05.241429+00:00", "request_id": "dfdb61b2-d6dd-4248-837d-63659657da3c", "client": "testclient", "target_ai_url": "https://httpbin.org/post", "mode": "mask", "sanitized_prompt": "Email john@.com api_key=sk-123", "incident": {"incident_level": "low", "entity_types": ["EMAIL_ADDRESS"]}}
