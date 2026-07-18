@@ -122,10 +122,56 @@ graph TD
 7. **Response & Logging**: AI response is returned and logged to audit trail
 
 ## 📁 Folder Structure
+=======
+> A privacy-first middleware for Large Language Models (LLMs) that detects and redacts Personally Identifiable Information (PII), protects against prompt injection attacks, and ensures secure AI interactions.
+
+---
+
+## 🚀 Overview
+
+AI Privacy Middleware is a backend security layer built using **FastAPI** that safeguards AI applications by filtering sensitive information before it reaches the Large Language Model (LLM).
+
+The middleware automatically:
+
+- 🔒 Detects Personally Identifiable Information (PII)
+- ✂️ Redacts sensitive user data
+- 🛡️ Prevents Prompt Injection attacks
+- 🤖 Sends only safe prompts to the AI model
+- ⚡ Returns secure responses to users
+
+---
+
+## ✨ Features
+
+- ✅ PII Detection
+- ✅ Automatic PII Redaction
+- ✅ Prompt Injection Protection
+- ✅ Secure REST APIs
+- ✅ FastAPI Middleware
+- ✅ AI Request Validation
+- ✅ Scalable Backend Architecture
+
+---
+
+## 🏗️ Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Language | Python |
+| Framework | FastAPI |
+| AI | CrewAI, Groq API |
+| API | REST API |
+| Version Control | Git, GitHub |
+
+---
+
+## 📂 Project Structure
+>>>>>>> 651af019cc0871072d22b302d257f320fb9e0d4c
 
 ```
 AI-Privacy-Middleware/
 │
+<<<<<<< HEAD
 ├── README.md                    # This file
 ├── LICENSE                      # MIT License
 ├── requirements.txt             # Python dependencies
@@ -203,11 +249,81 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
 ### Step 3: Install Dependencies
+=======
+├── app.py
+├── middleware/
+├── utils/
+├── models/
+├── requirements.txt
+├── README.md
+└── screenshots/
+```
+
+---
+
+## ⚙️ Workflow
+
+```
+User Prompt
+      │
+      ▼
+FastAPI Middleware
+      │
+      ▼
+PII Detection
+      │
+      ▼
+PII Redaction
+      │
+      ▼
+Prompt Injection Detection
+      │
+      ▼
+Secure Prompt
+      │
+      ▼
+Groq LLM
+      │
+      ▼
+Safe Response
+```
+
+---
+
+## 🔍 How It Works
+
+1. User submits a prompt.
+2. Middleware scans the prompt for sensitive information.
+3. Personally Identifiable Information (PII) is detected.
+4. Sensitive information is automatically redacted.
+5. Prompt injection attempts are identified and blocked.
+6. Safe prompt is forwarded to the AI model.
+7. Secure response is returned to the user.
+
+---
+
+## 💻 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/nikhitha2807/AI-Privacy-Middleware.git
+```
+
+Navigate to the project
+
+```bash
+cd AI-Privacy-Middleware
+```
+
+Install dependencies
+>>>>>>> 651af019cc0871072d22b302d257f320fb9e0d4c
 
 ```bash
 pip install -r requirements.txt
 ```
 
+<<<<<<< HEAD
 Or using uv:
 
 ```bash
