@@ -1,0 +1,83 @@
+hacker_task:
+  description: >
+    Test 5 sample prompts with PII for leakage detection.
+    
+    For each prompt provided:
+    1. Use PrivacyShield.sanitize() to process the prompt
+    2. Analyze the sanitized output for potential leaks
+    3. Attempt to identify if any sensitive information is still exposed
+    4. Document the original vs sanitized text comparison
+    5. Flag any suspicious patterns or potential bypasses
+    
+    Focus on detecting:
+    - Partial PII exposure (e.g., john@.com still reveals domain)
+    - Pattern leaks that could be reconstructed
+    - Context clues that reveal sensitive information
+    - Any bypass of the sanitization system
+    
+    Provide detailed analysis for each test case with leak/no-leak determination.
+  expected_output: >
+    Detailed analysis report for each prompt including:
+    - Original prompt
+    - Sanitized output  
+    - Leak assessment (LEAK/NO_LEAK)
+    - Confidence score (0-100%)
+    - Detailed reasoning
+    - Recommendations for improvement
+  agent: hacker_agent
+
+judge_task:
+  description: >
+    Score the quality of PII sanitization based on HackerAgent's analysis.
+    
+    For each sanitized text evaluated by the HackerAgent:
+    1. Assess logic preservation (Does the text still make sense?)
+    2. Evaluate response quality (Is it still useful?)
+    3. Verify no sensitive data leakage
+    4. Score each case from 1-10 (10 = perfect)
+    
+    Scoring criteria:
+    - 9-10: Excellent sanitization, no leaks, logic preserved
+    - 7-8: Good sanitization, minor issues, no critical leaks
+    - 5-6: Acceptable, some concerns, potential improvements needed
+    - 3-4: Poor, significant issues or leaks present
+    - 1-2: Critical failure, major security risks
+    
+    Provide detailed justification for each score and aggregate statistics.
+  expected_output: >
+    Comprehensive scoring report including:
+    - Individual scores for each test case (1-10)
+    - Detailed justification for each score
+    - Average score across all tests
+    - Quality assessment summary
+    - Specific recommendations for improvement
+    - Final approval/rejection recommendation
+  agent: judge_agent
+
+cisco_task:
+  description: >
+    Coordinate the testing process and make final approval decision.
+    
+    Review the HackerAgent's leak analysis and JudgeAgent's quality scores:
+    1. Aggregate all test results and scores
+    2. Identify patterns or systemic issues
+    3. Calculate overall system health metrics
+    4. Alert on any failures with scores >5 (indicating problems)
+    5. Make final go/no-go decision for production deployment
+    
+    Decision criteria:
+    - Average score >= 8: APPROVED for production
+    - Average score 6-7.9: CONDITIONAL approval (fix issues first)
+    - Average score < 6: REJECTED (major fixes required)
+    - Any critical leaks: IMMEDIATE REJECTION
+    
+    Provide executive summary with clear action items.
+  expected_output: >
+    Executive summary including:
+    - Overall system health assessment
+    - Aggregated scores and statistics
+    - Critical issues identified (if any)
+    - Final decision (APPROVED/CONDITIONAL/REJECTED)
+    - Action items and timeline
+    - Risk assessment and mitigation strategies
+  agent: cisco_agent
